@@ -46,6 +46,7 @@
     "./skills/productivity/to-questionnaire",
     "./skills/productivity/wait-what",
     "./skills/productivity/writing-for-agents",
-    "./skills/in-progress/chief-of-staff"
+    "./skills/in-progress/ea",
+    "./skills/misc/setup-pre-commit"
   ]
 }

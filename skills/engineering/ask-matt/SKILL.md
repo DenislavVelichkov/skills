@@ -109,7 +109,7 @@ Off the main flow entirely.
 
 | Situation                                                                                                                  | Skill                 |
 | -------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Long-running goal that needs background subagents and durable, commit-cited memory (in-progress; only the user invokes it) | `/chief-of-staff`     |
+| Work to hand off to an assistant that delegates to subagents and remembers in a wiki (in-progress; only the user invokes it) | `/ea`                 |
 | Interview with no working directory (a plan, a design, a piece of writing)                                                 | `/grill-me`           |
 | The bare interview, with no wrapper                                                                                        | `/grilling`           |
 | A design question that needs runnable, throwaway code                                                                      | `/prototype`          |
@@ -118,6 +118,7 @@ Off the main flow entirely.
 | Steps only a human can take (infrastructure, credentials, dashboards, cutovers)                                            | `/wizard`             |
 | A message that didn't land; re-pitch it with the missing context                                                           | `/wait-what`          |
 | Learn a concept over multiple sessions                                                                                     | `/teach`              |
+| Formatting, type checks and tests to run before every commit in a JavaScript or TypeScript repo                            | `/setup-pre-commit`   |
 | Writing skills, AGENTS.md or other documents agents consume                                                                | `/writing-for-agents` |
 
 ## Precondition

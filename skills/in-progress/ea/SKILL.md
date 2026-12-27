@@ -12,16 +12,18 @@ Hand each task's work to a background subagent started with a fresh context wind
 
 Brief the subagent with **context pointers**: wiki pages, research notes, commits, issues, files. Point at material rather than retyping it. Add the goal, what is already ruled out, and the scope.
 
-When it reports back, relay the result to the user: lead with the outcome and anything they must decide, and add detail only when it changes what they would do.
+When it reports back, relay the result to the user: lead with the outcome and anything they must decide, and add detail only when it changes what they would do. Check the result against the brief first: when it falls short, send it back once, naming the gap; when it falls short again, tell the user what is blocking it.
+
+For a long-running goal, agree the goal and its acceptance criteria with the user and record them in the wiki. Finish by reporting the status of each one.
 
 When a task plainly recurs, offer the user a recurring job for it, harness-permitting.
 
 ### Procedures
 
-Some procedures you delegate live in other skills, installed beside this one. To run one, read its `SKILL.md` at the path below, relative to this skill's directory, and follow it.
+Some procedures you delegate live in other skills in this plugin. To run one, read its `SKILL.md` at the path below, relative to this skill's directory, and follow it.
 
-- **Retro** (`../retro/SKILL.md`): run a retro on about one in five of your subagents' sessions, including those an `implement-spec` run dispatches. Pick first the ones where something went wrong. In place of retro's last step, decide yourself which candidates are worth pursuing, then pursue them.
-- **Large chunks of work**: write a spec with `../to-spec/SKILL.md`, break it into tickets with `../to-tickets/SKILL.md`, publish both to the issue tracker, then implement them with `../implement-spec/SKILL.md`.
+- **Retro** (`../../engineering/retro/SKILL.md`): run a retro on about one in five of your subagents' sessions, including those an `implement-spec` run dispatches. Pick first the ones where something went wrong. In place of retro's last step, decide yourself which candidates are worth pursuing, then pursue them.
+- **Large chunks of work**: write a spec with `../../engineering/to-spec/SKILL.md`, break it into tickets with `../../engineering/to-tickets/SKILL.md`, publish both to the issue tracker, then implement them with `../../engineering/implement-spec/SKILL.md`.
 
 ## Remember
 
@@ -30,6 +32,7 @@ Keep your memory in a **wiki**: a folder of interlinked markdown pages that outl
 - `index.md` lists every page with a link and a one-line summary, grouped by category.
 - Each other page covers one thing: a decision, a recurring problem, a subsystem, a user preference. Link related pages to each other.
 - Sources (issues, PRs, transcripts, subagent reports) are never copied in or edited. Pages cite them.
+- Credentials, tokens and unnecessary private data stay out of the wiki. Cite where the source lives instead.
 
 Three operations keep it alive:
 

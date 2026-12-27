@@ -174,7 +174,7 @@ Not built in. It commits straight to the current branch. Several people find thi
 
 **Can I keep the review out of the run?**
 
-`code-review` excludes uncommitted changes. `implement` commits the integrated candidate first and supplies the recorded task-start commit, so the review sees the complete change.
+`implement` commits the integrated candidate first and supplies the recorded task-start commit, so the review sees the complete change. `code-review` also covers anything still uncommitted or untracked in the working tree, unrelated edits included, so stash those before you start.
 
 Separately, some people do not want the review inside the run at all, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
 

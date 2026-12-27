@@ -3,9 +3,9 @@ name: code-review
 description: "Reviews the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Read-only: it runs no code except a trusted visual manifest validator. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\". Not for diagnosing a failure (use diagnosing-bugs) or writing a PR description (use pr)."
 ---
 
-Two-axis review of the requested changes since a fixed point supplied by the
-user or derived from task evidence. Freeze a committed candidate by default;
-include uncommitted work when the user requests a work-in-progress review:
+Two-axis review of the changes since a fixed point supplied by the user or
+derived from task evidence. The scope is the commits plus staged, unstaged and
+untracked work, frozen before the review starts:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -48,18 +48,19 @@ merge-base. If `git merge-base --is-ancestor <fixed-point> <candidate>` fails,
 record the `git merge-base` id and state it as the effective baseline.
 Retain the command outputs as the frozen committed scope.
 
-For a work-in-progress review, also capture
+When the candidate is the checked-out HEAD, also capture
 `git diff --no-ext-diff --no-textconv <candidate>` for the
-working-tree delta, record staging status, and snapshot relevant untracked files
-and changed file contents. Review those snapshots, not a moving working tree.
+working-tree delta, record staging status, and snapshot the untracked files
+(`git ls-files --others --exclude-standard`) and changed file contents. Review those snapshots, not a moving working tree.
 Do not stage or commit merely to perform this read-only review.
 
-When the working tree has staged, unstaged or untracked changes that this scope
-leaves out, name them in the report as not reviewed.
+Review commits alone for a PR, for a candidate commit the user names, or when the
+user asks for commits only. Name any staged, unstaged or untracked changes left
+out that way in the report as not reviewed.
 
 Confirm the full requested scope is captured. An invalid ref stops the review
 here, not inside two parallel sub-agents. An empty committed diff does not
-discard requested uncommitted work. If the entire scope is empty, report that
+discard uncommitted work. If the entire scope is empty, report that
 and stop.
 
 Use the frozen scope for both sub-agents so concurrent edits cannot move it.
