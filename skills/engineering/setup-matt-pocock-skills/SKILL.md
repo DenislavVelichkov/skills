@@ -29,7 +29,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 
 - `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
-- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
+- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists and is a glossary of domain terms (not, say, the agent context file `CLAUDE.md` links to), offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
 - Glossaries and ADR directories at configured paths and within the discovered
   application/package roots, including layouts outside `src/`
 - `docs/agents/`: does this skill's prior output already exist?
@@ -45,7 +45,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
   own manifests, source trees or build/deployment configuration. Exclude vendored,
   generated and example projects. Multiple applications do not require workspace
   tooling or a `packages/` directory. Inspect existing domain docs for distinct
-  contexts even within one application; package boundaries alone do not establish
+  [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html) even within one application; package boundaries alone do not establish
   separate domain vocabularies.
 
 ### 2. Present findings and ask
@@ -80,7 +80,7 @@ reconciling GitHub guidance; reading this reference does not invoke `to-tickets`
 Carry its general ownership, grouping and triage conventions into the local
 tracker without copying the complete publication procedure into each skill.
 
-Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
+Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off: a user who wants external PRs in the triage queue can flip the flag in the file later.
 
 A GitHub or GitLab tracker needs a reachable repo. When the user picks one and no `git remote` points at that host, get the repo URL from them and wire it up before going further: `git init` if needed, then add the remote. Check `git remote -v` first. If `origin` already points at another host, add the new remote under an unused name (for example the host name) or get the user's explicit decision before changing `origin`, and pass that remote or repo explicitly to `gh`/`glab`. These commands are part of the step 3 draft. Done when `gh repo view` / `glab repo view` prints the project from inside this directory; if it can't, stop and tell the user what's missing.
 
@@ -200,6 +200,8 @@ links a visual-acceptance manifest, read `docs/agents/visual-acceptance.md`.
 Before committing, follow `docs/agents/local-verification.md`. During review,
 read `CODING_STANDARDS.md` when it exists.
 ```
+
+On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
 
 Include the `### Triage labels` sub-block only when `triage` is installed and Section B ran. Reuse an existing triage-label mapping file and its pointer; otherwise write `docs/agents/triage-labels.md`. When `triage` isn't installed, omit both.
 

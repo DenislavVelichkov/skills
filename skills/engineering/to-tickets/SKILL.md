@@ -163,9 +163,9 @@ Do not close the parent issue or spec or edit its body; adding the sub-issue lin
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 

@@ -19,7 +19,7 @@ sees; check the manifest before calling it missing. Report unavailable steps and
 use an available route. Reading a skill to verify its behavior does not
 authorize executing it.
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+A **flow** is a path through the skills. Most paths run along one **main flow**, and three **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
 
@@ -58,7 +58,7 @@ The route most work travels. You have an idea and want it built.
 Keep steps 1–3 together while the host can retain the relevant context. Before
 manual clearing or compaction, preserve decisions, authorization and remaining
 requirements in the existing artifacts. Automatic compaction does not end the
-objective. Each `/implement` can start from its exact ticket and linked decisions.
+objective. Each `/implement` can start from its exact ticket, that ticket's spec and linked decisions.
 Use only context commands supported by the current host. The usable context
 budget depends on the model and runtime, not a universal token threshold.
 

@@ -172,7 +172,7 @@ Not with `/implement`: one invocation, one ticket. For a whole spec in one run, 
 
 Not built in. It commits straight to the current branch. Several people find this too eager, because the code lands before they can verify it works. There is no configuration flag and no PR mode. People override it in the invocation ("commit to a branch and open a PR") or by editing their local copy of the skill. When the agent does write the PR, [pr](https://aihero.dev/skills-pr) shapes its body.
 
-**`code-review` says it cannot see my changes.**
+**Can I keep the review out of the run?**
 
 `code-review` excludes uncommitted changes. `implement` commits the integrated candidate first and supplies the recorded task-start commit, so the review sees the complete change.
 

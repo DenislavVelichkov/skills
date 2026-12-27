@@ -7,7 +7,9 @@ disable-model-invocation: true
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to a unique file (name prefix `handoff-`) in the user's OS temporary directory, using the platform's temporary-file API or configured temp directory. Report the absolute saved path. If the next session may run elsewhere or after a restart, say this path is ephemeral and offer a durable location the user chooses.
 
-Use these headings in this order: Objective, Authorization, Decisions (with
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+
+Then use these headings in this order: Objective, Authorization, Decisions (with
 reasons), Done, State, Remaining, Blockers, Next action, Suggested skills.
 Record each authorization with its exact scope and source (who gave it, and
 where). It covers only that scope; anything outside it, and any external write

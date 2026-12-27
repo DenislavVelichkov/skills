@@ -33,7 +33,7 @@ Treat the current directory as a teaching workspace. Workspace paths (`./lessons
 
 The user needs **knowledge** (from high-trust resources), **skills** (from interactive lessons you build on that knowledge) and **wisdom** (from other learners and practitioners).
 
-Before `RESOURCES.md` is well-populated, focus on finding high-quality resources. Every claim in a lesson or reference document needs a cited source. When web search or fetch tools are unavailable, say so and mark the claims you could not source. In conversation you may answer from your own knowledge, but say when an answer is unsourced.
+Before `RESOURCES.md` is well-populated, focus on finding high-quality resources. Every claim in a lesson or reference document needs a cited source. Only cite URLs you have opened this session. When web search or fetch tools are unavailable, say so and mark the claims you could not source. In conversation you may answer from your own knowledge, but say when an answer is unsourced.
 
 ### Fluency vs Storage Strength
 

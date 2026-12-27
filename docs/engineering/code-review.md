@@ -79,7 +79,7 @@ This is the most reported problem with the skill, and it is not fixed. Claude Co
 - **Plugin marketplace.** Every skill gets a `mattpocock-skills:` prefix, and the built-in becomes hard to reach at the unqualified name.
 - **Plain skills install.** The local file wins, and this skill shadows the built-in.
 
-One answer is to remove Claude Code's built-in skills entirely. That saves a lot of [context](https://www.aihero.dev/ai-coding-dictionary/context), and the collision stops mattering. The shadowing itself is arguably a Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) bug (a skill author should be free to name a skill anything), so the other answer is to rename the local copy. `npx skills update` undoes an edit to the frontmatter or a renamed directory. The durable workaround users report is to fork the skill to a new name and drop `code-review` from the managed set. Keep a note of the commit you forked from so you can re-sync by hand.
+The recommended answer is to turn off Claude Code's built-in skills: set `"disableBundledSkills": true` in `~/.claude/settings.json`. That saves a lot of [context](https://www.aihero.dev/ai-coding-dictionary/context), the collision stops mattering, and skills that call `code-review` by name ([implement](https://aihero.dev/skills-implement), [implement-spec](https://aihero.dev/skills-implement-spec)) reach this one. The shadowing itself is arguably a Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) bug (a skill author should be free to name a skill anything), so the other answer is to rename the local copy. `npx skills update` undoes an edit to the frontmatter or a renamed directory. The durable workaround users report is to fork the skill to a new name and drop `code-review` from the managed set. Keep a note of the commit you forked from so you can re-sync by hand.
 
 **Its sub-agents keep invoking `/code-review` again and spawn more agents.**
 
@@ -103,7 +103,7 @@ Accepted fixes receive a delta review. Once both axes and required checks pass, 
 
 **Does it review my uncommitted work?**
 
-Yes, when you request a work-in-progress review. It captures the working-tree delta and relevant untracked files, records staging status, and reviews the saved scope without staging or committing it. The normal implementation checkpoint still reviews a committed integrated candidate.
+Yes, when you request a work-in-progress review. It captures the working-tree delta and relevant untracked files, records staging status, and reviews the saved scope without staging or committing it. Without that request, the report names the uncommitted changes it left out. The normal implementation checkpoint still reviews a committed integrated candidate.
 
 ## It's working if
 

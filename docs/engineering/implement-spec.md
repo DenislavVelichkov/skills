@@ -44,7 +44,7 @@ Everything lands on one branch. Each implementer:
 2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time,
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
 
-The tracker decides whether a pull request is needed. If your tracker closes work through PRs, or you ask for one, the skill opens a draft after the first merge. It marks the PR ready or closes local tickets only after the integrated checks, review fixes and required acceptance gates pass. Pending human acceptance leaves the draft and affected tickets open. A resumed run reuses its existing branch and PR.
+The tracker decides whether a pull request is needed. If your tracker closes work through PRs, or you ask for one, the skill opens a draft after the first merge. At the end it rewrites the PR body and comments the code review's reports on the PR. It marks the PR ready or closes local tickets only after the integrated checks, review fixes and required acceptance gates pass. Pending human acceptance leaves the draft and affected tickets open. A resumed run reuses its existing branch and PR.
 
 Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 

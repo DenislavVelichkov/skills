@@ -13,8 +13,8 @@ set -euo pipefail
 # ──────────────────────────────────────────────────────────────────────────
 
 if [[ -t 1 ]] && command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
-  BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
-  BLUE=$(tput setaf 4); GREEN=$(tput setaf 2); YELLOW=$(tput setaf 3)
+  BOLD=$(tput bold || true); DIM=$(tput dim || printf '\033[2m'); RESET=$(tput sgr0 || true)
+  BLUE=$(tput setaf 4 || true); GREEN=$(tput setaf 2 || true); YELLOW=$(tput setaf 3 || true)
 else
   BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""
 fi
@@ -104,59 +104,65 @@ confirm() {
 
 # _existing KEY: current value of KEY in ENV_FILE, if any, from a KEY=, KEY = or
 # export KEY= line, with write_env's single quotes (and its '\'' apostrophe
-# escape) or a plain dotenv double-quoted value undone. Fails (so the wizard asks
-# again) on forms it can't decode safely, such as an inline `# comment`.
+# escape) or a plain dotenv double-quoted value undone. Returns 1 when KEY isn't
+# saved, and 2 when it's saved in a form it can't decode safely, such as an inline
+# `# comment`, so the caller asks again.
 _existing() {
   [[ -f "$ENV_FILE" ]] || return 1
   local line value sq="'\\''"
   line=$(grep -E "^(export[[:space:]]+)?${1}[[:space:]]*=" "$ENV_FILE" | tail -n1) || return 1
   value="${line#*=}"; value="${value#"${value%%[![:space:]]*}"}"
   if [[ "$value" == \'*\' ]]; then value="${value:1:${#value}-2}"
-    local bare="${value//"$sq"/}"; [[ "$bare" == *\'* ]] && return 1   # e.g. 'a' # it's'
+    local bare="${value//"$sq"/}"; [[ "$bare" == *\'* ]] && return 2   # e.g. 'a' # it's'
     value="${value//"$sq"/\'}"
   elif [[ "$value" == \"*\" ]]; then
     value="${value:1:${#value}-2}"
-    [[ "$value" == *[\\\$\"]* ]] && return 1   # escapes, $ or ": can't decode safely; ask again
-  elif [[ "$value" == *[\#\'\"]* ]]; then return 1   # inline comment or partial quoting
+    [[ "$value" == *[\\\$\"]* ]] && return 2   # escapes, $ or ": can't decode safely; ask again
+  elif [[ "$value" == *[\#\'\"]* ]]; then return 2   # inline comment or partial quoting
   fi
   printf '%s' "$value"
 }
 
 # ask KEY "Prompt" reads a value into $KEY. Offers the existing .env value as
 # a default on re-runs (Enter keeps it). Visible input (non-secret), edited
-# with Readline. Re-prompts on empty input; fails at EOF with no input.
+# with Readline. Re-prompts on empty input; fails at EOF with no input. A saved
+# value it can't decode must be typed again.
 ask() {
-  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc
-  current=$(_existing "$key" || true)
+  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
   # Readline needs the colour codes wrapped in \001..\002 to place the cursor.
   p="  $s$BOLD$e$prompt$s$RESET$e "
   [[ -n "$current" ]] && p+="$s$DIM$e[Enter keeps current]$s$RESET$e "
   while :; do
-    rc=0; read -e -r -p "$p" input || rc=1
+    input="" rc=0
+    read -e -r -p "$p" input || rc=1
     if (( rc )) && [[ -z "$input" ]]; then return 1; fi
     [[ -z "$input" && -n "$current" ]] && input="$current"
     [[ -z "$input" ]] || break
-    warn "a value is required"
+    if (( existing_rc == 2 )); then warn "couldn't read the saved $key in $ENV_FILE, so enter it again"
+    else warn "a value is required"; fi
   done
   printf -v "$key" '%s' "$input"
 }
 
 # ask_secret KEY "Prompt" is like ask, but input is hidden.
 ask_secret() {
-  local key="$1" prompt="$2" current input rc
-  current=$(_existing "$key" || true)
+  local key="$1" prompt="$2" current input rc existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
   while :; do
     if [[ -n "$current" ]]; then
       printf '  %s%s%s %s[Enter keeps current]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
     else
       printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
     fi
-    rc=0; read -rs input || rc=1
+    input="" rc=0
+    read -rs input || rc=1
     printf '\n'
     if (( rc )) && [[ -z "$input" ]]; then return 1; fi
     [[ -z "$input" && -n "$current" ]] && input="$current"
     [[ -z "$input" ]] || break
-    warn "a value is required"
+    if (( existing_rc == 2 )); then warn "couldn't read the saved $key in $ENV_FILE, so enter it again"
+    else warn "a value is required"; fi
   done
   printf -v "$key" '%s' "$input"
 }

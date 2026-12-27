@@ -161,10 +161,16 @@ Notes / Decisions-so-far / Fog body. Create it with
 `gh issue create --label wayfinder:map`. Its child tickets follow the native
 ownership and separate blocker rules above. Use `wayfinder:<type>` for
 `research`, `prototype`, `grilling` or `task` and preserve configured triage roles.
-The frontier is its open, unassigned children without open blockers, in map order.
+The frontier is its open, unassigned children without open blockers, in map order;
+the first wins:
+
+```sh
+gh api --method GET --paginate repos/OWNER/REPO/issues/MAP/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'
+```
+
 Claim with `gh issue edit <n> --add-assignee @me`, the session's first write.
 Resolve with `gh issue comment <n> --body-file <answer-path>`, close the child,
-then append a linked context pointer to Decisions-so-far.
+then add a linked context pointer under the map's `## Decisions so far` heading.
 
 ## Official operations
 

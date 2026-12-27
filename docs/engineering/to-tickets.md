@@ -2,7 +2,7 @@
 
 `to-tickets` takes a plan, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
 
-Every ticket is a **tracer bullet**: a narrow complete user path through the required layers. Before drafting, inspect its ordinary entry and hidden dependencies, reusing current exploration. Each ticket names a demonstrable behavior and an existing check that can expose a broken path. Size it by behavior and dependencies; retain scope across compaction.
+Every ticket is a **[tracer bullet](https://www.aihero.dev/tracer-bullets)**: a narrow complete user path through the required layers. Before drafting, inspect its ordinary entry and hidden dependencies, reusing current exploration. Each ticket names a demonstrable behavior and an existing check that can expose a broken path. Size it by behavior and dependencies; retain scope across compaction.
 
 Validation follows the behavior being changed. Existing desktop tests provide
 feedback during editing; platform-owned behavior needs focused native checks.

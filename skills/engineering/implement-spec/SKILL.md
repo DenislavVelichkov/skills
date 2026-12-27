@@ -47,7 +47,7 @@ acceptance order even when graph edges alone would permit dispatch.
 
 If the approved acceptance order requires review before the next ticket can start, review the integrated ticket scope at that checkpoint. Retain that coverage for the final spec review; do not report still-blocked tickets as missing implementation in the checkpoint review.
 
-Start every subagent with a fresh context window.
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits.
 
@@ -82,6 +82,6 @@ states none) and queue the rest of the authorized frontier.
 
 7. Once all ticket implementations have landed, run required checks on the integrated candidate and run `code-review` on the integration branch against the task-start commit and full spec. Route accepted fixes to the affected ticket implementers, then validate and review their delta with affected callers. Run at most two review-fix passes unless the repository defines another limit. At the limit, keep the PR in draft, preserve the integration candidate, and report the remaining findings or acceptance blockers instead of looping. For assessed tickets, every resumed or replacement worker applies the **model gate** again; an unbound coordinator cannot implement those fixes. Recheck assessment status on resume so newly recorded recommendations take effect.
 
-8. Mark a draft PR ready or resolve tickets through the configured tracker only after all required checks, review fixes and acceptance gates pass. While a human response or other gate remains pending, preserve the draft and open tickets, report the implementation candidate and exact blocker, and follow the project's approval-request format.
+8. Before marking a draft PR ready, rewrite its body to describe the finished work (keeping the closing references) and comment the code review's reports on it. Mark a draft PR ready or resolve tickets through the configured tracker only after all required checks, review fixes and acceptance gates pass. While a human response or other gate remains pending, preserve the draft and open tickets, report the implementation candidate and exact blocker, and follow the project's approval-request format.
 
 9. Finish each active successful model gate, abort unfinished bindings, and remove temporary ticket snapshots. Remove only this run's worktrees after verifying their needed work is committed and retained on the integration branch or another recovery branch. Preserve unfinished work. End with one report: each ticket's status (landed, blocked with its blocker, or pending a human gate), the location of unfinished work, the integration branch, the PR URL or draft state, the checks run and their results, remaining blockers, and expected vs observed model/effort with mismatches for assessed tickets (list unassessed tickets without inventing recommendations or receipts).

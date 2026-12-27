@@ -1,6 +1,6 @@
 {
   "name": "mattpocock-skills",
-  "version": "1.4.18",
+  "version": "1.4.19",
   "private": true,
   "description": "Matt Pocock's agent skills for real engineering",
   "repository": {
@@ -12,12 +12,14 @@
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "check": "npm run check-plugin-version && npm test"
+    "check": "npm run check-plugin-version && npm run check-frontmatter && npm test"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.30.0"
+    "@changesets/cli": "^2.30.0",
+    "yaml": "^2.9.1"
   },
   "packageManager": "npm@10.9.4"
 }
