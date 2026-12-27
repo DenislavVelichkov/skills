@@ -70,7 +70,7 @@ When the user asks what to do at a boundary, read [PHASE-BOUNDARIES.md](PHASE-BO
 
 ## Standalone
 
-- **`/chief-of-staff`**: a long-running goal coordinated through background subagents and a durable wiki. It is selected in this Codex plugin but remains in-progress and explicit-only; only the user invokes it. Use `/implement-spec` for execution of one approved spec.
+- **`/ea`**: an assistant to hand work to; it delegates to background subagents and remembers in a durable wiki. It is selected in this Codex plugin but remains in-progress and explicit-only; only the user invokes it. Use `/implement-spec` for execution of one approved spec.
 - **`/grill-me`**: the stateless interview with no repository or documentation workspace under it.
 - **`/grilling`**: the bare interview primitive, with no wrapper.
 - **`/prototype`**: throwaway code that answers one hard design question.
@@ -79,6 +79,7 @@ When the user asks what to do at a boundary, read [PHASE-BOUNDARIES.md](PHASE-BO
 - **`/wizard`**: an interactive script for steps only a **human** can take. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
 - **`/wait-what`**: re-pitches a message that didn't land.
 - **`/teach`**: learn a concept over multiple sessions.
+- **`/setup-pre-commit`**: formatting, type checks and tests before every commit in a JavaScript or TypeScript repository.
 - **`/writing-for-agents`**: the reference for writing documents agents consume.
 
 ## Precondition

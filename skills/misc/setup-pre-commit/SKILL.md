@@ -1,6 +1,6 @@
 ---
 name: setup-pre-commit
-description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.
+description: Sets up Husky pre-commit hooks with lint-staged (Prettier), type checking and tests in a JavaScript or TypeScript repo. Use when the user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting, type checking or testing. Not for CI checks or repos without a package.json.
 ---
 
 # Setup Pre-Commit Hooks
@@ -16,7 +16,7 @@ description: Set up Husky pre-commit hooks with lint-staged (Prettier), type che
 
 ### 1. Detect package manager
 
-Check for `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lockb` (bun). Use whichever is present. Default to npm if unclear.
+Check for `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lock` or `bun.lockb` (bun). Use whichever is present. Default to npm if unclear.
 
 Read the existing hook setup, `core.hooksPath`, `prepare` script, lint-staged configuration and Prettier configuration before changing them. Record the initial staging state. Preserve existing commands and formatting rules; merge this setup without duplicating it. Resolve a conflicting hook manager before changing its activation.
 
@@ -38,7 +38,7 @@ Use initialization only for a new Husky setup. Preserve an existing `prepare` co
 
 ### 4. Create `.husky/pre-commit`
 
-Add the missing commands to this file, preserving existing checks. A new Husky v9+ hook needs no shebang:
+Add the missing commands to this file, preserving existing checks. In a new setup, replace the default test line `husky init` wrote, so the tests run once. A new Husky v9+ hook needs no shebang:
 
 ```
 npx lint-staged
@@ -76,7 +76,7 @@ Only create if no Prettier config exists. Use these defaults:
 
 ### 7. Verify
 
-- [ ] `.husky/pre-commit` exists and is executable
+- [ ] `.husky/pre-commit` exists and `git config core.hooksPath` points to `.husky/_`
 - [ ] The active lint-staged configuration includes the intended formatting rule
 - [ ] `prepare` initializes Husky and retains any prior setup command
 - [ ] `prettier` config exists
@@ -84,7 +84,9 @@ Only create if no Prettier config exists. Use these defaults:
 
 Correct setup faults once and rerun affected checks. Report remaining failures before committing.
 
-### 8. Commit
+### 8. Commit, if the user asked for one
+
+Without that request, leave the changes uncommitted and list them for the user.
 
 Stage only this task's changed files or hunks and inspect the staged diff before committing with message: `Add pre-commit hooks (husky + lint-staged + prettier)`. Do not include or discard unrelated staged work; report if it prevents a scoped commit.
 

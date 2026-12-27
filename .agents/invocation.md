@@ -15,6 +15,8 @@ skills by invocation.
 
 Only the human invokes a user-invoked skill. Other skills may recommend it,
 but must not execute it or bypass its policy by reading its instructions.
+The one exception is `ea`: the user's `/ea` request covers the `retro`, `to-spec`,
+`to-tickets` and `implement-spec` procedures it reads by relative path.
 
 ## Dependencies between skills
 

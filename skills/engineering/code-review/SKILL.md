@@ -5,9 +5,9 @@ description: "Reviews changes since a commit, branch, tag, or merge-base against
 
 When delegation is authorized, start each subagent with a fresh context window and pass a bounded brief instead of inheriting the conversation.
 
-Two-axis review of the requested changes since a fixed point supplied by the
-user or derived from task evidence. Freeze a committed candidate by default;
-include uncommitted work when the user requests a work-in-progress review:
+Two-axis review of the changes since a fixed point supplied by the user or
+derived from task evidence. The scope is the commits plus staged, unstaged and
+untracked work, frozen before the review starts:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -55,14 +55,19 @@ merge-base. If `git merge-base --is-ancestor <fixed-point> <candidate>` fails,
 record the `git merge-base` id and state it as the effective baseline.
 Retain the command outputs as the frozen committed scope.
 
-For a work-in-progress review, also capture
+When the candidate is the checked-out HEAD, also capture
 `git diff --no-ext-diff --no-textconv <candidate>` for the
-working-tree delta, record staging status, and snapshot relevant untracked files
-and changed file contents. Review those snapshots, not a moving working tree.
+working-tree delta, record staging status, and snapshot the untracked files
+(`git ls-files --others --exclude-standard`) and changed file contents. Review
+those snapshots, not a moving working tree.
 Do not stage or commit merely to perform this read-only review.
 
+Review commits alone for a PR, for a candidate commit the user names, or when the
+user asks for commits only. Name any staged, unstaged or untracked changes left
+out that way in the report as not reviewed.
+
 Confirm the full requested scope is captured. An invalid ref stops the review;
-an empty committed diff does not discard requested uncommitted work. If the
+an empty committed diff does not discard uncommitted work. If the
 entire scope is empty, report that and stop.
 
 Use the frozen scope for both axes so concurrent edits cannot move it.
@@ -168,13 +173,13 @@ and aggregate the reports they return.
 
 **Standards review brief** should include:
 
-- The full diff command and commit list.
+- Every diff command in the frozen scope, the untracked file snapshots, and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full so the brief is self-contained.
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec review brief** should include:
 
-- The diff command and commit list.
+- Every diff command in the frozen scope, the untracked file snapshots, and the commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 

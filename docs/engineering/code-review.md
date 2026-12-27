@@ -1,6 +1,6 @@
 ## What it does
 
-`code-review` reviews a frozen committed candidate, or a requested work-in-progress snapshot, against a supplied or evidence-derived baseline along two axes. Standards checks repository rules; Spec checks the originating requirements. Both run locally by default. Explicit authorization permits parallel read-only reviewers, each forbidden from delegating further.
+`code-review` reviews everything since a supplied or evidence-derived baseline, uncommitted and untracked work included, as one frozen snapshot along two axes. Standards checks repository rules; Spec checks the originating requirements. Both run locally by default. Explicit authorization permits parallel read-only reviewers, each forbidden from delegating further.
 
 The skill never merges or re-ranks the two axes. The report ends with a worst issue *per axis* and declines to name a single winner across them. A change can pass one axis and fail the other. Code that follows every convention but implements the wrong thing passes Standards and fails Spec. Code that does exactly what the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) asked but breaks the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
 
@@ -13,7 +13,7 @@ For acceptance tooling and its dependent claims, review checks retained evidence
 
 ## When to reach for it
 
-The first review covers the complete requested diff on a frozen candidate.
+The first review covers the complete diff on a frozen candidate.
 The candidate is HEAD, or the PR head commit for a PR, unless you name one; both
 ends resolve to commit ids, and diffs run with `--no-ext-diff --no-textconv` so
 the read-only review executes no configured diff tools.
@@ -32,7 +32,7 @@ Type `/code-review`, or the agent reaches for it automatically when you ask to r
 | The whole codebase has drifted, not one diff | [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) |
 | Something is broken and you do not know why | [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) |
 
-A supplied fixed point wins. Otherwise the review derives it from the recorded task-start commit, established PR base or verified upstream merge-base, in that order. It states the derivation and asks only when the evidence is missing or conflicting. It resolves refs to commit ids before capturing the scope; when the fixed point is not an ancestor of the candidate, it states the merge-base it actually compared from. Requested uncommitted changes remain in scope even when the committed diff is empty.
+A supplied fixed point wins. Otherwise the review derives it from the recorded task-start commit, established PR base or verified upstream merge-base, in that order. It states the derivation and asks only when the evidence is missing or conflicting. It resolves refs to commit ids before capturing the scope; when the fixed point is not an ancestor of the candidate, it states the merge-base it actually compared from. Uncommitted changes remain in scope even when the committed diff is empty.
 
 ## Prerequisites
 
@@ -102,11 +102,11 @@ Accepted fixes receive a delta review. Once both axes and required checks pass, 
 
 **Does it review my uncommitted work?**
 
-Yes, when you request a work-in-progress review. It captures the working-tree delta and relevant untracked files, records staging status, and reviews the saved scope without staging or committing it. The normal implementation checkpoint still reviews a committed integrated candidate.
+Yes. It reviews everything since the merge-base with your fixed point: commits, staged and unstaged changes, and new files that git doesn't ignore. It reviews a saved snapshot and stages or commits nothing. Unrelated edits in your working tree get reviewed too, so stash those first or ask for commits only. A PR, or a candidate commit you name, is reviewed from its commits alone, and the report names the uncommitted changes it left out.
 
 ## It's working if
 
-- It stops on a bad ref or a fully empty scope; an empty committed diff does not hide requested uncommitted work.
+- It stops on a bad ref or a fully empty scope; an empty committed diff does not hide uncommitted work.
 - The report arrives as two separate blocks under `## Standards` and `## Spec`, not one merged list.
 - Every Standards finding names either a rule in one of your repo's files or one of the twelve smells, with the hunk quoted; every Spec finding quotes a line of the spec.
 - The closing summary gives a worst issue per axis and declines to pick an overall winner.
